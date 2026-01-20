@@ -41,7 +41,8 @@ public class JumpKingController2D : MonoBehaviour
     void AimDirection()
     {
         float x = Input.GetAxis("Horizontal");
-        jumpDir = new Vector2(x, 1f).normalized;
+        float y = 1.6f;
+        jumpDir = new Vector2(x, y).normalized;
 
         if (jumpDir == Vector2.zero)
             jumpDir = Vector2.up;
@@ -49,19 +50,19 @@ public class JumpKingController2D : MonoBehaviour
 
     void HandleCharge()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetMouseButtonDown(0))
         {
             isCharging = true;
             chargeTime = 0f;
         }
 
-        if (Input.GetKey(KeyCode.Space) && isCharging)
+        if (Input.GetMouseButton(0) && isCharging)
         {
             chargeTime += Time.deltaTime;
             chargeTime = Mathf.Clamp(chargeTime, 0, maxChargeTime);
         }
 
-        if (Input.GetKeyUp(KeyCode.Space) && isCharging)
+        if (Input.GetMouseButtonUp(0) && isCharging)
         {
             Jump();
             isCharging = false;
@@ -73,7 +74,7 @@ public class JumpKingController2D : MonoBehaviour
         float powerRatio = chargeTime / maxChargeTime;
         Vector2 force = jumpDir * jumpPower * powerRatio;
 
-        rb.velocity = Vector2.zero; // 점프 일관성 확보
+        rb.linearVelocity = Vector2.zero; 
         rb.AddForce(force, ForceMode2D.Impulse);
     }
 }
